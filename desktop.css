@@ -1,0 +1,40 @@
+@media screen and (min-width: 1024px) {
+  /* Your desktop-only styles go here */
+  #logo{
+    width: 20vw !important;
+    margin-top: 5vh;
+  }
+  #target-img{
+    z-index: 1 !important;
+    right: 4.6vw !important;
+    top: 1.55vw !important;
+}
+#thethe{
+    padding: 1vw !important;
+}
+#both-section-wrapper{
+  display: flex !important;
+  width: 100% !important;
+}
+#services{
+   display: flex !important;
+   flex-direction: row !important;
+   justify-content: center !important;
+   align-items: center !important;
+}
+#central-power-piece{
+  align-self: center;
+}
+#myCanvas{
+  width: 93.8% !important;
+}
+
+
+.expand-btn{
+  display: none !important;
+}
+#hiddencontent1, #hiddencontent2, #hiddencontent3{
+  display: block !important;
+}
+
+}

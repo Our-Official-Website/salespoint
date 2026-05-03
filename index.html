@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="tablet.css">
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    body {
+      background-color: black;
+
+    }
+
+    #logo {
+      display: block;
+      width: 90%;
+      margin: auto;
+      margin-top: 2vh;
+    }
+
+    #heading {
+      height: 20vh;
+      width: 100vw;
+      font-size: 5vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      position: relative;
+    }
+    .heading{
+      z-index: 3;
+    }
+
+    #myCanvas {
+      height: 20vh;
+      z-index: 2;
+      box-sizing: border-box;
+      position: absolute;
+    }
+
+    #service-heading,
+    #recruitment-heading {
+      color: #ed1c24;
+      font-weight: 900;
+      font-size: 3vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #service1,
+    #service2,
+    #recruitment1 {
+      background-color: white;
+      font-size: larger;
+      padding: 3vw;
+      margin: 3vw;
+      border-radius: 3vw;
+      color: black;
+    }
+
+    #service1 #hiddencontent1,
+    #service2 #hiddencontent2,
+    #recruitment1 #hiddencontent3 {
+      font-size: 83%;
+      color: rgb(49, 49, 49);
+
+    }
+
+    #heading-canvas-wrapper {
+      position: relative;
+
+    }
+
+    .expand-btn {
+      background: white;
+      width: 3vh;
+      height: 3vh;
+      padding: 1.2vh;
+      opacity: 100%;
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: xx-large;
+      right: 3vw;
+      bottom: -4vw;
+    }
+
+    #services,
+    #recruitments {
+      display: flex;
+      flex-direction: column;
+      gap: 2vh;
+      position: relative;
+    }
+
+    .cta {
+      border-radius: 2vw;
+    }
+
+    #cta1,
+    #cta2 {
+      background-color: #ed1c24;
+      color: white;
+      padding: 2vh;
+      font-size: 2vh;
+      text-align: center;
+      cursor:pointer;
+    }
+
+    #cta3 {
+      background-color: #ed1c24;
+      color: white;
+      padding: 2vh;
+      text-align: center;
+      font-size: 2vh;
+      cursor: pointer;
+    }
+
+    #central-power-piece {
+      display: block;
+      margin: 5vh;
+      text-align: center;
+      color: white;
+      font-size: 2vh;
+    }
+  </style>
+</head>
+
+<body>
+  <img src="exported logo.png" alt="" id="logo">
+  <div id="heading-canvas-wrapper">
+
+    <canvas id="myCanvas" style=" position: absolute;">
+      Your browser does not support the HTML canvas tag.
+    </canvas>
+    <img src="target.png" id="target-img" style="position: absolute; z-index: 1; top: 25px;  right: 0px;"  alt="target">
+    <div id="heading">
+      <div class="heading">Hit </div><span id="thethe" style="position: relative; padding: 3vw; z-index: 1;">the</span><div class="heading"> Target
+    </div></div>
+  </div>
+<div id="both-section-wrapper">
+  <div id="service-section">
+    <div id="service-heading">
+      SERVICES
+    </div>
+    <div id="services">
+      <div id="service1-outer" style="position: relative;">
+        <div id="service1" onclick="checkanddo(0)">
+          Sales & Marketing Campaigns That Deliver <br>
+          <div id="hiddencontent1" style="display: none;">
+            <br>
+            We run end-to-end sales campaigns that generate leads, drive conversions, and scale
+            results. <br><br>
+            Digital, Field, Call Centre, Kiosk <br><br>
+            Strategy → Execution → Results <br><br>
+            Fully managed teams <br><br>
+            Built to hit targets <br><br>
+            <div id="cta1" class="cta">
+              Start Your Campaign
+            </div>
+          </div>
+        </div>
+        <img src="down-arrow-icon.svg" class="expand-btn" onclick="checkanddo(0)">
+      </div>
+      <div id="service2-outer" style="position: relative;">
+        <div id="service2" onclick="checkanddo(1)">
+          Hire Sales Teams Fast<br>
+          <div id="hiddencontent2" style="display: none;">
+            <br>
+            Need salespeople without the hassle?<br><br>
+            We provide trained, ready-to-perform sales teams - on demand. <br><br>
+            Pre-vetted reps <br><br>
+            Fully managed <br><br>
+            Scalable to your needs <br><br>
+            <div id="cta2" class="cta">
+              Hire Sales Talent
+            </div>
+          </div>
+
+        </div>
+        <img src="down-arrow-icon.svg" class="expand-btn" onclick="checkanddo(1)">
+      </div>
+    </div>
+  </div>
+  <div id="central-power-piece">
+    "If you need sales - we run it. <br>
+    If you can sell - we want you."
+  </div>
+  <div id="recruitment-section">
+    <div id="recruitment-heading">
+      RECRUITMENT
+    </div>
+    <div id="recruitments">
+      <div id="recruitment1" onclick="checkanddo(2)">
+        Join Salespoint & Earn what you're worth! <br>
+        <div id="hiddencontent3" style="display: none;">
+          <br>
+          Want to earn more and work in high-performance sales? <br><br>
+          We're always looking for driven people ready to deliver results. <br><br>
+          Field, call centre & digital roles <br><br>
+          Training provided <br><br>
+          Uncapped earning potential <br><br>
+          <div id="cta3" class="cta">
+            Apply Now
+          </div>
+        </div>
+      </div>
+      <img src="down-arrow-icon.svg" class="expand-btn" onclick="checkanddo(2)">
+    </div>
+  
+</div>
+    <script>
+const canvas = document.getElementById("myCanvas");
+const ctx = canvas.getContext("2d");
+
+let startX = -190; // Start off-screen to the left
+const threadLength = 190; // ~5cm on most screens (96 DPI)
+let hue = 0;
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    const amplitude = 30; 
+    const frequency = 20;
+    const centerY = canvas.height / 2;
+
+    ctx.beginPath();
+    ctx.lineWidth = 3;
+  const v_ultraVibrantGradient = ctx.createLinearGradient(0, 0, 500, 0);
+
+// 10-Stop Hyper-Vibrant Spectrum (No Red: Hues 50 to 310)
+v_ultraVibrantGradient.addColorStop(0.0, "hsl(50, 100%, 50%)");  // Yellow
+v_ultraVibrantGradient.addColorStop(0.1, "hsl(80, 100%, 50%)");  // Chartreuse
+v_ultraVibrantGradient.addColorStop(0.2, "hsl(110, 100%, 50%)"); // Lime Green
+v_ultraVibrantGradient.addColorStop(0.3, "hsl(140, 100%, 50%)"); // Spring Green
+v_ultraVibrantGradient.addColorStop(0.4, "hsl(170, 100%, 50%)"); // Bright Turquoise
+v_ultraVibrantGradient.addColorStop(0.5, "hsl(200, 100%, 50%)"); // Sky Blue
+v_ultraVibrantGradient.addColorStop(0.6, "hsl(230, 100%, 50%)"); // Electric Blue
+v_ultraVibrantGradient.addColorStop(0.7, "hsl(260, 100%, 50%)"); // Deep Purple
+v_ultraVibrantGradient.addColorStop(0.8, "hsl(285, 100%, 50%)"); // Violet
+v_ultraVibrantGradient.addColorStop(0.9, "hsl(300, 100%, 50%)"); // Magenta
+v_ultraVibrantGradient.addColorStop(1.0, "hsl(315, 100%, 50%)"); // Hot Pink
+
+
+// Apply it to the strokeStyle
+ctx.strokeStyle = v_ultraVibrantGradient; // Reset after full cycle
+    ctx.lineCap = "round";
+
+    // Draw only the 5cm segment
+    for (let x = startX; x <= startX + threadLength; x++) {
+        // We use 'x' in the math so the wave pattern stays fixed 
+        // while the "window" (the thread) moves through it
+        const y = centerY + Math.sin(x / frequency) * amplitude;
+        
+        if (x === startX) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
+    }
+    ctx.stroke();
+
+    // Move the thread to the right
+    startX += 2; 
+
+    // Reset if it goes completely off-screen
+    if (startX > canvas.width) {
+        startX = -threadLength;
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+
+
+      const elements = document.querySelectorAll('.cta');
+      elements.forEach(element => {
+        element.addEventListener('click', function (e) {
+          e.stopPropagation(); // Prevents parent from triggering
+          window.alert(element.getAttribute('id') + " clicked")
+        });
+      });
+
+      function checkanddo(number) {
+        if (document.getElementsByClassName('expand-btn')[number].getAttribute('src').match('down-arrow-icon.svg')) {
+          toggleon(number);
+        }
+        else {
+          toggleoff(number);
+        }
+      }
+      function toggleoff(number) {
+        if (number == 0) {
+
+          document.getElementById('hiddencontent1').style.display = 'none'; document.getElementsByClassName('expand-btn')[number].setAttribute('src', 'down-arrow-icon.svg');
+        } else if (number == 1) {
+          document.getElementById('hiddencontent2').style.display = 'none'; document.getElementsByClassName('expand-btn')[number].setAttribute('src', 'down-arrow-icon.svg');
+
+        } else {
+          document.getElementById('hiddencontent3').style.display = 'none'; document.getElementsByClassName('expand-btn')[number].setAttribute('src', 'down-arrow-icon.svg');
+
+        }
+
+      }
+      function toggleon(number) {
+        if (number == 0) {
+
+          document.getElementById('hiddencontent1').style.display = 'block'; document.getElementsByClassName('expand-btn')[number].setAttribute('src', 'up-arrow-icon.svg');
+          const targetElement = document.getElementById('hiddencontent1');
+
+          // Scroll the element into view
+          targetElement.scrollIntoView({
+            behavior: 'smooth', // Optional: 'smooth' for animation, 'auto' for instant
+            block: 'center',    // 'center', 'start', 'end', or 'nearest'
+            inline: 'center'    // 'center', 'start', 'end', or 'nearest'
+          });
+
+        }
+        else if (number == 1) {
+          document.getElementById('hiddencontent2').style.display = 'block'; document.getElementsByClassName('expand-btn')[number].setAttribute('src', 'up-arrow-icon.svg');
+          const targetElement = document.getElementById('hiddencontent2');
+
+          // Scroll the element into view
+          targetElement.scrollIntoView({
+            behavior: 'smooth', // Optional: 'smooth' for animation, 'auto' for instant
+            block: 'center',    // 'center', 'start', 'end', or 'nearest'
+            inline: 'center'    // 'center', 'start', 'end', or 'nearest'
+          });
+
+        } else {
+          document.getElementById('hiddencontent3').style.display = 'block'; document.getElementsByClassName('expand-btn')[number].setAttribute('src', 'up-arrow-icon.svg');
+          const targetElement = document.getElementById('hiddencontent3');
+
+          // Scroll the element into view
+          targetElement.scrollIntoView({
+            behavior: 'smooth', // Optional: 'smooth' for animation, 'auto' for instant
+            block: 'center',    // 'center', 'start', 'end', or 'nearest'
+            inline: 'center'    // 'center', 'start', 'end', or 'nearest'
+          });
+
+        }
+      }
+    </script>
+</body>
+
+</html>
